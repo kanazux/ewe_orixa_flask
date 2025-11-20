@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <!-- Filtros -->
+    <div class="filters-card">
+        <h2>Buscar e Filtrar</h2>
+        <p class="filter-description">Pesquise por nome (iorubá, popular ou científico) ou filtre por orixá</p>
+        
+        <div class="search-box">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Buscar planta..." />
+        </div>
+
+        <div class="orixa-filters">
+            <p class="filter-label">Filtrar por Orixá:</p>
+            <div class="badges">
+                <button class="badge active" data-orixa="todos">Todos</button>
+                {% for orixa in orixas %}
+                <button class="badge" data-orixa="{{ orixa }}">{{ orixa }}</button>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Contador de resultados -->
+    <div class="results-count">
+        Exibindo <span id="countCurrent">{{ total_plantas }}</span> de <span id="countTotal">{{ total_plantas }}</span> plantas
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="loading" style="display: none;">
+        Carregando plantas...
+    </div>
+
+    <!-- Lista de plantas -->
+    <div id="plantasContainer" class="plantas-grid">
+        <!-- Plantas serão carregadas via JavaScript -->
+    </div>
+
+    <!-- Mensagem quando não há resultados -->
+    <div id="noResults" class="no-results" style="display: none;">
+        <p>Nenhuma planta encontrada</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const totalPlantas = {{ total_plantas }};
+</script>
+{% endblock %}

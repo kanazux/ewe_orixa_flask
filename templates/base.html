@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ewé Orixá - Plantas Sagradas do Candomblé{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="leaf-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    </svg>
+                    <div>
+                        <h1>Plantas e Ervas Sagradas do Candomblé</h1>
+                        <p class="subtitle">Catálogo de 185 espécies utilizadas nos rituais de candomblé</p>
+                    </div>
+                </div>
+            </div>
+            <p class="description">
+                Este catálogo documenta as plantas sagradas do candomblé, incluindo nomes em iorubá,
+                nomes populares brasileiros, nomenclatura científica e informações sobre a substituição
+                de espécies africanas por plantas nativas do Brasil.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>
+                    <strong>Fontes:</strong> Dados compilados de artigos científicos, livros acadêmicos 
+                    e conhecimento tradicional dos terreiros de candomblé.
+                </p>
+                <p>
+                    <strong>Referência principal:</strong> Voeks, R. A. (1997). 
+                    <em>Sacred Leaves of Candomblé: African Magic, Medicine, and Religion in Brazil</em>. 
+                    University of Texas Press.
+                </p>
+                <p class="note">
+                    <strong>Nota:</strong> Este catálogo foi desenvolvido com profundo respeito às tradições 
+                    do candomblé. Muitas informações sobre plantas são consideradas fundamento (conhecimento sagrado) 
+                    e não foram incluídas nesta compilação pública.
+                </p>
+                <p class="saying">"Kosi ewé, kosi orixá" - Sem folha, não há orixá</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
